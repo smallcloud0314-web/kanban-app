@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待辦清單</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">待辦清單</h1>
+        <p class="app-subtitle" id="task-summary" aria-live="polite">0 項待處理</p>
+      </div>
+    </header>
+
+    <section class="card toolbar-card" aria-label="新增與篩選任務">
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <div class="input-row">
+          <input
+            type="text"
+            id="task-input"
+            class="text-input task-input"
+            placeholder="輸入待辦事項..."
+            aria-label="任務名稱"
+            required
+          />
+          <input
+            type="text"
+            id="assignee-input"
+            class="text-input assignee-input"
+            placeholder="負責人"
+            aria-label="負責人（選填）"
+          />
+        </div>
+
+        <div class="form-footer">
+          <div class="form-options">
+            <div class="category-group" role="radiogroup" aria-label="任務分類">
+              <label class="category-option">
+                <input type="radio" name="category" value="work" checked />
+                <span class="category-pill" data-category="work">工作</span>
+              </label>
+              <label class="category-option">
+                <input type="radio" name="category" value="life" />
+                <span class="category-pill" data-category="life">生活</span>
+              </label>
+            </div>
+
+            <span class="option-divider" aria-hidden="true"></span>
+
+            <div class="priority-group" role="radiogroup" aria-label="優先程度">
+              <label class="priority-option">
+                <input type="radio" name="priority" value="high" />
+                <span class="priority-pill" data-priority="high">High</span>
+              </label>
+              <label class="priority-option">
+                <input type="radio" name="priority" value="medium" checked />
+                <span class="priority-pill" data-priority="medium">Medium</span>
+              </label>
+              <label class="priority-option">
+                <input type="radio" name="priority" value="low" />
+                <span class="priority-pill" data-priority="low">Low</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">新增</button>
+        </div>
+      </form>
+
+      <nav class="filter-bar" aria-label="分類篩選">
+        <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">
+          全部
+        </button>
+        <button type="button" class="filter-tab" data-filter="work" aria-pressed="false">
+          工作
+        </button>
+        <button type="button" class="filter-tab" data-filter="life" aria-pressed="false">
+          生活
+        </button>
+      </nav>
+    </section>
+
+    <section class="board" aria-label="任務看板">
+      <div class="board-column" data-status="todo">
+        <div class="column-header">
+          <h2 class="column-title">To-do</h2>
+          <span class="column-count" data-count-for="todo">0</span>
+        </div>
+        <div class="column-list" data-dropzone="todo" role="list" aria-label="To-do 任務"></div>
+      </div>
+
+      <div class="board-column" data-status="process">
+        <div class="column-header">
+          <h2 class="column-title">process</h2>
+          <span class="column-count" data-count-for="process">0</span>
+        </div>
+        <div class="column-list" data-dropzone="process" role="list" aria-label="process 任務"></div>
+      </div>
+
+      <div class="board-column" data-status="done">
+        <div class="column-header">
+          <h2 class="column-title">done</h2>
+          <span class="column-count" data-count-for="done">0</span>
+        </div>
+        <div class="column-list" data-dropzone="done" role="list" aria-label="done 任務"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
